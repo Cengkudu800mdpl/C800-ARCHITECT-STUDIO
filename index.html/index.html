@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C800 ARCHITECT STUDIO</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f0f0f;color:#fff;display:flex;min-height:100vh}
+.sidebar{width:220px;background:#141414;padding:24px 18px;flex-shrink:0}
+.logo{font-weight:900;font-size:18px;line-height:1.1}
+.logo span{color:#d4af5a}
+.sub{font-size:10px;letter-spacing:2px;color:#888;margin-top:4px}
+.project{margin:22px 0 14px;font-size:11px;color:#aaa}
+.project b{color:#fff;font-size:13px}
+.menu{list-style:none;margin-top:16px}
+.menu li{padding:11px 12px;border-radius:10px;font-size:13px;color:#bbb;cursor:pointer}
+.menu li.active{background:#222;color:#fff;border:1px solid #333}
+.menu li small{margin-left:6px;background:#d4af5a;color:#000;font-size:10px;padding:2px 6px;border-radius:10px;font-weight:800}
+.bottom{margin-top:26px;background:#1c1c1c;padding:12px;border-radius:12px}
+.bottom p{font-size:11px;color:#888}
+.main{flex:1;padding:18px 20px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top h1{font-size:22px}
+.top p{font-size:12px;color:#aaa;margin-top:2px}
+.btn{padding:10px 14px;border-radius:20px;border:1px solid #333;background:#1c1c1c;color:#fff;font-size:12px;cursor:pointer}
+.btn.gold{background:#d4af5a;color:#000;border:none;font-weight:800}
+.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:16px}
+.card{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:16px;overflow:hidden;cursor:pointer}
+.card.selected{border:2px solid #d4af5a}
+.card img{width:100%;height:200px;object-fit:cover;display:block}
+.card-body{padding:14px}
+.tag{font-size:10px;letter-spacing:1px;color:#d4af5a;font-weight:800}
+.card h3{font-size:16px;margin:6px 0 4px}
+.card p{font-size:12px;color:#aaa;line-height:1.5}
+.meta{display:flex;justify-content:space-between;margin-top:12px;font-size:12px}
+.detail{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:16px}
+.box{background:#171717;border:1px solid #2a2a2a;border-radius:14px;padding:16px}
+.box h4{font-size:11px;letter-spacing:1.5px;color:#888;margin-bottom:12px}
+.box ul{list-style:none;font-size:13px;line-height:2}
+.box li{display:flex;justify-content:space-between;gap:8px}
+.box li span:last-child{color:#d4af5a;font-weight:700}
+.footer{display:flex;justify-content:space-between;gap:12px;margin-top:16px;background:#171717;padding:14px 16px;border-radius:14px;flex-wrap:wrap}
+@media(max-width:800px){body{flex-direction:column}.sidebar{width:100%}.cards,.detail{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="sidebar">
+<div class="logo">C800 <span>ARCHITECT<br>STUDIO</span></div>
+<div class="sub">PRESENTATION TOOL</div>
+<div class="project">PROJECT<br><b>Banyumas International<br>Airport</b><br>Terminal Building - 5,000 m2</div>
+<ul class="menu"><li>BRIEF</li><li class="active">DESIGN <small>3</small></li><li>BUDGET</li><li>COMPLIANCE</li><li>APPROVE</li></ul>
+<div class="bottom"><p>TEAM</p><b>Architect - Client</b><p style="margin-top:8px">Status: <span style="color:#4ade80">Ready to Present</span></p></div>
+</div>
+<div class="main">
+<div class="top"><div><h1>Design Concepts</h1><p>Pick a concept to present to your client. Click any card.</p></div><div><button class="btn" onclick="alert('Saved as PDF')">Export PDF</button> <button class="btn gold" onclick="alert('Concept Approved!')">APPROVE CONCEPT</button></div></div>
+<div class="cards">
+<div class="card" onclick="selectConcept(this,'A')"><img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&q=80"><div class="card-body"><div class="tag">CONCEPT A</div><h3>Terminal Garden</h3><p>Open-air terminal with tropical garden, natural light, low energy.</p><div class="meta"><span>Est. <b>$28M</b></span><span>18 Mo</span></div></div></div>
+<div class="card selected" onclick="selectConcept(this,'B')"><img src="https://images.unsplash.com/photo-1474302770737-173ee21bab63?w=800&q=80"><div class="card-body"><div class="tag">CONCEPT B - SELECTED</div><h3>Terminal Sky Dome</h3><p>Iconic dome roof, panoramic view, premium passenger experience.</p><div class="meta"><span>Est. <b>$30M</b></span><span>22 Mo</span></div></div></div>
+<div class="card" onclick="selectConcept(this,'C')"><img src="https://images.unsplash.com/photo-1569154941061-e231b4725ef1?w=800&q=80"><div class="card-body"><div class="tag">CONCEPT C</div><h3>Terminal Heritage</h3><p>Local culture + modern terminal, strong identity.</p><div class="meta"><span>Est. <b>$26M</b></span><span>16 Mo</span></div></div></div>
+</div>
+<div class="detail">
+<div class="box"><h4>MATERIALS & FINISHES</h4><ul><li><span>Roof</span><span>Steel Dome</span></li><li><span>Facade</span><span>Glass + ACP</span></li><li><span>Floor</span><span>Granite</span></li><li><span>Ceiling</span><span>Wood Panel</span></li></ul></div>
+<div class="box"><h4>DESIGN INTENT</h4><p style="font-size:13px;line-height:1.6;color:#ccc">Create a landmark terminal that is bright, easy to navigate, and feels local. Clear flow from drop-off to boarding.</p></div>
+<div class="box"><h4>KEY FEATURES</h4><ul><li><span>Runway View</span><span>Yes</span></li><li><span>Parking 500</span><span>Yes</span></li><li><span>2 Gates</span><span>Yes</span></li><li><span>Accessible</span><span>Yes</span></li></ul></div>
+</div>
+<div class="footer"><div><b id="selectedText">Concept B - Terminal Sky Dome Selected</b><div style="font-size:12px;color:#aaa">Ready to show to client.</div></div><button class="btn gold" onclick="alert('Link copied!')">Share to Client</button></div>
+</div>
+<script>
+function selectConcept(el,letter){document.querySelectorAll('.card').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');const names={A:'Concept A - Terminal Garden',B:'Concept B - Terminal Sky Dome',C:'Concept C - Terminal Heritage'};document.getElementById('selectedText').innerText=names[letter]+' Selected';}
+</script>
+</body>
+</html>
