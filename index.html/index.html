@@ -1,73 +1,103 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>C800 ARCHITECT STUDIO</title>
+<title>C800 Architect Studio - Design Concepts</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0f0f0f;color:#fff;display:flex;min-height:100vh}
-.sidebar{width:220px;background:#141414;padding:24px 18px;flex-shrink:0}
-.logo{font-weight:900;font-size:18px;line-height:1.1}
-.logo span{color:#d4af5a}
-.sub{font-size:10px;letter-spacing:2px;color:#888;margin-top:4px}
-.project{margin:22px 0 14px;font-size:11px;color:#aaa}
-.project b{color:#fff;font-size:13px}
-.menu{list-style:none;margin-top:16px}
-.menu li{padding:11px 12px;border-radius:10px;font-size:13px;color:#bbb;cursor:pointer}
-.menu li.active{background:#222;color:#fff;border:1px solid #333}
-.menu li small{margin-left:6px;background:#d4af5a;color:#000;font-size:10px;padding:2px 6px;border-radius:10px;font-weight:800}
-.bottom{margin-top:26px;background:#1c1c1c;padding:12px;border-radius:12px}
-.bottom p{font-size:11px;color:#888}
-.main{flex:1;padding:18px 20px}
-.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.top h1{font-size:22px}
-.top p{font-size:12px;color:#aaa;margin-top:2px}
-.btn{padding:10px 14px;border-radius:20px;border:1px solid #333;background:#1c1c1c;color:#fff;font-size:12px;cursor:pointer}
-.btn.gold{background:#d4af5a;color:#000;border:none;font-weight:800}
-.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:16px}
-.card{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:16px;overflow:hidden;cursor:pointer}
-.card.selected{border:2px solid #d4af5a}
-.card img{width:100%;height:200px;object-fit:cover;display:block}
-.card-body{padding:14px}
-.tag{font-size:10px;letter-spacing:1px;color:#d4af5a;font-weight:800}
-.card h3{font-size:16px;margin:6px 0 4px}
-.card p{font-size:12px;color:#aaa;line-height:1.5}
-.meta{display:flex;justify-content:space-between;margin-top:12px;font-size:12px}
-.detail{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:16px}
-.box{background:#171717;border:1px solid #2a2a2a;border-radius:14px;padding:16px}
-.box h4{font-size:11px;letter-spacing:1.5px;color:#888;margin-bottom:12px}
-.box ul{list-style:none;font-size:13px;line-height:2}
-.box li{display:flex;justify-content:space-between;gap:8px}
-.box li span:last-child{color:#d4af5a;font-weight:700}
-.footer{display:flex;justify-content:space-between;gap:12px;margin-top:16px;background:#171717;padding:14px 16px;border-radius:14px;flex-wrap:wrap}
-@media(max-width:800px){body{flex-direction:column}.sidebar{width:100%}.cards,.detail{grid-template-columns:1fr}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial,sans-serif}
+body{background:#f2efe9;display:flex;min-height:100vh}
+.sidebar{width:270px;background:#141414;color:#fff;padding:22px 0;flex-shrink:0}
+.logo{padding:0 22px 20px;font-size:20px;font-weight:900;line-height:1.2}
+.logo span{color:#d2b48c}
+.logo small{display:block;font-size:10px;color:#999;letter-spacing:2px;margin-top:6px;font-weight:400}
+.nav-item{padding:13px 22px;cursor:pointer;color:#b0b0b0;display:flex;justify-content:space-between;align-items:center;border-left:4px solid transparent;font-size:13px;font-weight:700;letter-spacing:1px}
+.nav-item:hover{background:#222;color:#fff}
+.nav-item.active{background:#222;color:#fff;border-left-color:#d2b48c}
+.dot{width:8px;height:8px;border-radius:50%;background:#555}
+.nav-item.active .dot{background:#d2b48c}
+.side-info{padding:18px 22px;color:#888;font-size:12px;line-height:1.7;border-top:1px solid #222;margin-top:16px}
+.main{flex:1;padding:26px;max-width:1100px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{font-size:30px}
+.top p{color:#777;margin-top:5px}
+.btn{padding:10px 16px;border-radius:9px;border:1px solid #ddd;background:#fff;cursor:pointer;font-weight:700}
+.btn-dark{background:#141414;color:#fff;border-color:#141414}
+.card{background:#fff;border-radius:16px;padding:22px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:750px){body{flex-direction:column}.sidebar{width:100%}.grid4,.grid3{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+.stat{background:#f8f5ef;border-radius:12px;padding:14px}
+.stat b{font-size:20px;display:block}
+.stat span{color:#777;font-size:12px}
+.badge{background:#e6f3e6;color:#2e7d32;padding:6px 11px;border-radius:20px;font-size:12px;font-weight:700}
+.tag{display:inline-block;background:#f0ebdf;padding:7px 11px;border-radius:20px;font-size:12px;margin:4px 4px 0 0}
+input,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:9px;margin-top:6px;font-size:14px}
+label{font-size:13px;font-weight:700}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.check{padding:10px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between}
+.ok{color:green;font-weight:700}
 </style>
 </head>
 <body>
+
 <div class="sidebar">
-<div class="logo">C800 <span>ARCHITECT<br>STUDIO</span></div>
-<div class="sub">PRESENTATION TOOL</div>
-<div class="project">PROJECT<br><b>Banyumas International<br>Airport</b><br>Terminal Building - 5,000 m2</div>
-<ul class="menu"><li>BRIEF</li><li class="active">DESIGN <small>3</small></li><li>BUDGET</li><li>COMPLIANCE</li><li>APPROVE</li></ul>
-<div class="bottom"><p>TEAM</p><b>Architect - Client</b><p style="margin-top:8px">Status: <span style="color:#4ade80">Ready to Present</span></p></div>
+<div class="logo">C800 <span>ARCHITECT STUDIO</span><small>DESIGN CONCEPTS</small></div>
+<div class="nav-item" data-tab="brief">BRIEF <span class="dot"></span></div>
+<div class="nav-item active" data-tab="design">DESIGN <span class="dot"></span></div>
+<div class="nav-item" data-tab="budget">BUDGET <span class="dot"></span></div>
+<div class="nav-item" data-tab="compliance">COMPLIANCE <span class="dot"></span></div>
+<div class="nav-item" data-tab="approve">APPROVE <span class="dot"></span></div>
+<div class="side-info">Project: C800<br>Client: Private Client<br>Type: Modern Tropical House<br>Status: Concept Review<br><br>© C800 Architect Studio<br>Banyumas - Central Java</div>
 </div>
+
 <div class="main">
-<div class="top"><div><h1>Design Concepts</h1><p>Pick a concept to present to your client. Click any card.</p></div><div><button class="btn" onclick="alert('Saved as PDF')">Export PDF</button> <button class="btn gold" onclick="alert('Concept Approved!')">APPROVE CONCEPT</button></div></div>
-<div class="cards">
-<div class="card" onclick="selectConcept(this,'A')"><img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&q=80"><div class="card-body"><div class="tag">CONCEPT A</div><h3>Terminal Garden</h3><p>Open-air terminal with tropical garden, natural light, low energy.</p><div class="meta"><span>Est. <b>$28M</b></span><span>18 Mo</span></div></div></div>
-<div class="card selected" onclick="selectConcept(this,'B')"><img src="https://images.unsplash.com/photo-1474302770737-173ee21bab63?w=800&q=80"><div class="card-body"><div class="tag">CONCEPT B - SELECTED</div><h3>Terminal Sky Dome</h3><p>Iconic dome roof, panoramic view, premium passenger experience.</p><div class="meta"><span>Est. <b>$30M</b></span><span>22 Mo</span></div></div></div>
-<div class="card" onclick="selectConcept(this,'C')"><img src="https://images.unsplash.com/photo-1569154941061-e231b4725ef1?w=800&q=80"><div class="card-body"><div class="tag">CONCEPT C</div><h3>Terminal Heritage</h3><p>Local culture + modern terminal, strong identity.</p><div class="meta"><span>Est. <b>$26M</b></span><span>16 Mo</span></div></div></div>
+<div class="top"><div><h1 id="pageTitle">Design Concepts</h1><p id="pageSub">Concept 01 - Modern Tropical Courtyard</p></div><div><button class="btn" onclick="window.print()">Export PDF</button> <button class="btn btn-dark" onclick="shareClient()">Share to Client</button></div></div>
+
+<div id="tab-brief" class="tab-content">
+<div class="card"><h2>Project Brief</h2><p style="margin-top:10px;color:#555;line-height:1.6">Rumah tinggal 2 lantai untuk keluarga. Kebutuhan: 4 kamar tidur, 5 kamar mandi, ruang keluarga terbuka, courtyard tengah untuk cahaya & udara, pool 12x4m, privasi tinggi dari jalan.</p></div>
+<div class="card"><label>Nama Client</label><input value="Private Client"><br><br><label>Luas Lahan</label><input value="800 m²"><br><br><label>Catatan Penting</label><textarea rows="4">Hadap timur. Butuh sirkulasi silang. Material lokal: kayu jati, batu andesit.</textarea></div>
 </div>
-<div class="detail">
-<div class="box"><h4>MATERIALS & FINISHES</h4><ul><li><span>Roof</span><span>Steel Dome</span></li><li><span>Facade</span><span>Glass + ACP</span></li><li><span>Floor</span><span>Granite</span></li><li><span>Ceiling</span><span>Wood Panel</span></li></ul></div>
-<div class="box"><h4>DESIGN INTENT</h4><p style="font-size:13px;line-height:1.6;color:#ccc">Create a landmark terminal that is bright, easy to navigate, and feels local. Clear flow from drop-off to boarding.</p></div>
-<div class="box"><h4>KEY FEATURES</h4><ul><li><span>Runway View</span><span>Yes</span></li><li><span>Parking 500</span><span>Yes</span></li><li><span>2 Gates</span><span>Yes</span></li><li><span>Accessible</span><span>Yes</span></li></ul></div>
+
+<div id="tab-design" class="tab-content active">
+<div class="card"><span class="badge">✓ CONCEPT APPROVED FOR REVIEW</span><h2 style="margin:14px 0 6px">Design Concept 01 - Modern Tropical Courtyard</h2><p style="color:#555;line-height:1.6">Courtyard jadi jantung rumah. Semua ruang menghadap ke dalam, bukan ke jalan. Cahaya masuk dari atas, angin masuk dari samping.</p><div class="grid4" style="margin-top:16px"><div class="stat"><b>800 m²</b><span>Total Area</span></div><div class="stat"><b>2 Floors</b><span>Levels</span></div><div class="stat"><b>4 Bed</b><span>5 Bath</span></div><div class="stat"><b>12 x 4 m</b><span>Pool</span></div></div></div>
+<div class="card"><h3>3D Visual - Concept 01</h3><p style="color:#777;font-size:13px;margin:6px 0 12px">Klik gambar untuk memperbesar. Upload dulu 3 file gambar ke repo dengan nama ini.</p><div class="grid3"><img src="exterior.jpg" alt="Exterior" style="width:100%;border-radius:12px;cursor:pointer;background:#eee;min-height:120px" onclick="window.open(this.src)"><img src="courtyard.jpg" alt="Courtyard" style="width:100%;border-radius:12px;cursor:pointer;background:#eee;min-height:120px" onclick="window.open(this.src)"><img src="interior.jpg" alt="Interior" style="width:100%;border-radius:12px;cursor:pointer;background:#eee;min-height:120px" onclick="window.open(this.src)"></div><p style="margin-top:10px;color:#888;font-size:12px">File yang harus di-upload: exterior.jpg - courtyard.jpg - interior.jpg</p></div>
+<div class="card"><h3>Key Features</h3><div style="margin-top:10px"><span class="tag">Courtyard Tengah</span><span class="tag">Ventilasi Silang</span><span class="tag">Kayu Jati</span><span class="tag">Batu Alam</span><span class="tag">Kaca Full Height</span><span class="tag">Atap Miring 30°</span></div></div>
+<div class="card"><h3>Materials & Finishing</h3><p style="margin-top:8px;color:#555;line-height:1.7">• Dinding: Batu andesit + plester putih<br>• Lantai: Kayu jati + teraso<br>• Atap: Sirap kayu / metal gelap<br>• Plafon: Kayu + gypsum putih</p></div>
 </div>
-<div class="footer"><div><b id="selectedText">Concept B - Terminal Sky Dome Selected</b><div style="font-size:12px;color:#aaa">Ready to show to client.</div></div><button class="btn gold" onclick="alert('Link copied!')">Share to Client</button></div>
+
+<div id="tab-budget" class="tab-content">
+<div class="card"><h2>Budget Estimate</h2><div class="grid2" style="margin-top:14px"><div class="stat"><b>IDR 4.2 B</b><span>Total Budget</span></div><div class="stat"><b>14 Months</b><span>Timeline</span></div></div><div style="margin-top:16px;line-height:2;color:#444">Struktur & Pondasi: <b>IDR 1.8 B</b><br>Arsitektur & Interior: <b>IDR 1.6 B</b><br>Landscape & Pool: <b>IDR 0.8 B</b><br><hr style="margin:10px 0">Total: <b>IDR 4.2 B</b></div></div>
+<div class="card"><label>Hitung Ulang - Luas Bangunan (m²)</label><input id="luas" type="number" value="450" oninput="hitung()"><p style="margin-top:10px">Estimasi baru: <b id="hasil">IDR 4.2 B</b> <span style="color:#888">(Rp 9.3 jt / m²)</span></p></div>
 </div>
+
+<div id="tab-compliance" class="tab-content">
+<div class="card"><h2>Compliance Check</h2><div style="margin-top:10px"><div class="check"><span>KDB 40% (Maks 320 m²)</span><span class="ok">✓ PASS</span></div><div class="check"><span>KLB 0.8</span><span class="ok">✓ PASS</span></div><div class="check"><span>GSB 5 meter dari jalan</span><span class="ok">✓ PASS</span></div><div class="check"><span>PBG / IMB</span><span>⏳ PROSES</span></div><div class="check"><span>Struktur SNI Gempa</span><span class="ok">✓ OK</span></div></div></div>
+</div>
+
+<div id="tab-approve" class="tab-content">
+<div class="card"><h2>Client Approval</h2><p style="margin-top:8px;color:#555">Setuju dengan Concept 01?</p><br><label>Nama Approver</label><input id="approver" placeholder="Nama lengkap client"><br><br><label>Catatan / Revisi</label><textarea rows="3" placeholder="Tulis revisi jika ada..."></textarea><br><br><button class="btn btn-dark" onclick="doApprove()">APPROVE CONCEPT 01</button> <button class="btn" onclick="doRevisi()">REQUEST REVISION</button><p id="approveMsg" style="margin-top:14px;color:green;font-weight:700"></p></div>
+</div>
+
+</div>
+
 <script>
-function selectConcept(el,letter){document.querySelectorAll('.card').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');const names={A:'Concept A - Terminal Garden',B:'Concept B - Terminal Sky Dome',C:'Concept C - Terminal Heritage'};document.getElementById('selectedText').innerText=names[letter]+' Selected';}
+function showTab(name){
+  document.querySelectorAll('.tab-content').forEach(function(e){e.classList.remove('active')});
+  document.querySelectorAll('.nav-item').forEach(function(e){e.classList.remove('active')});
+  document.getElementById('tab-'+name).classList.add('active');
+  document.querySelector('[data-tab="'+name+'"]').classList.add('active');
+  var t={brief:['Project Brief','Ringkasan kebutuhan client'],design:['Design Concepts','Concept 01 - Modern Tropical Courtyard'],budget:['Budget Estimate','Rincian biaya & timeline'],compliance:['Compliance','Cek regulasi & perizinan'],approve:['Approval','Persetujuan client']};
+  document.getElementById('pageTitle').innerText=t[name][0];
+  document.getElementById('pageSub').innerText=t[name][1];
+}
+document.querySelectorAll('.nav-item').forEach(function(b){b.addEventListener('click',function(){showTab(b.getAttribute('data-tab'))})});
+function hitung(){var l=document.getElementById('luas').value||0;var total=l*9300000;document.getElementById('hasil').innerText='IDR '+(total/1000000000).toFixed(2)+' B';}
+function doApprove(){var n=document.getElementById('approver').value||'Client';document.getElementById('approveMsg').innerText='✓ Terima kasih '+n+', Concept 01 APPROVED. Arsitek akan dihubungi.';}
+function doRevisi(){document.getElementById('approveMsg').innerText='Request revisi terkirim ke C800 Architect Studio.';}
+function shareClient(){var link=location.href;navigator.clipboard.writeText(link).then(function(){alert('Link tersalin! Kirim ke client.')}).catch(function(){alert('Link: '+link)});}
 </script>
 </body>
 </html>
